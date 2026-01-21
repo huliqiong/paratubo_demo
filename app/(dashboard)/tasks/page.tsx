@@ -35,6 +35,7 @@ import {
   Loader2,
 } from "lucide-react"
 import { mockTasks, mockPools } from "@/lib/mock/data"
+import { ScenarioSelector } from "@/components/task/scenario-selector"
 import type { Task, TaskStatus } from "@/types"
 
 const taskTypeNames = {
@@ -48,6 +49,7 @@ export default function TasksPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [statusFilter, setStatusFilter] = useState<string>("all")
   const [typeFilter, setTypeFilter] = useState<string>("all")
+  const [isScenarioSelectorOpen, setIsScenarioSelectorOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
 
   const pageSize = 10
@@ -104,11 +106,9 @@ export default function TasksPage() {
           <h1 className="text-2xl font-bold">任务中心</h1>
           <p className="text-muted-foreground">管理和监控您的自动化任务</p>
         </div>
-        <Button asChild>
-          <Link href="/tasks/create">
-            <Plus className="mr-2 h-4 w-4" />
-            创建任务
-          </Link>
+        <Button onClick={() => setIsScenarioSelectorOpen(true)}>
+          <Plus className="mr-2 h-4 w-4" />
+          创建任务
         </Button>
       </div>
 
@@ -246,6 +246,12 @@ export default function TasksPage() {
           </Button>
         </div>
       </div>
+
+      {/* Scenario Selector */}
+      <ScenarioSelector
+        open={isScenarioSelectorOpen}
+        onOpenChange={setIsScenarioSelectorOpen}
+      />
     </div>
   )
 }
