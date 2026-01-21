@@ -12,6 +12,11 @@ import type {
   Webhook,
   Platform,
   AccountStatus,
+  AssetLibrary,
+  TaskScenario,
+  NurturingIntensity,
+  GoogleNurturingParams,
+  FBNurturingConfig,
 } from '@/types'
 
 // Helper functions
@@ -249,3 +254,144 @@ export const mockPendingIssues = [
   { id: '2', type: 'task_failed', severity: 'warning', title: '1个定时任务执行失败', detail: 'FB每日养号', link: '/tasks?status=failed' },
   { id: '3', type: 'quota_warning', severity: 'info', title: '配额使用超过80%', detail: '任务配额 8,200/10,000', link: '/settings/billing' },
 ]
+
+// Mock Asset Libraries
+export const mockAssetLibraries: AssetLibrary[] = [
+  {
+    id: '1',
+    name: 'FB营销海报-1月',
+    type: 'image',
+    assets: Array.from({ length: 15 }, (_, i) => ({
+      id: String(i + 1),
+      name: `poster${i + 1}.jpg`,
+      url: `/assets/poster${i + 1}.jpg`,
+      createdAt: randomDate(30),
+    })),
+    createdAt: '2026-01-01',
+    updatedAt: '2026-01-19',
+    usedByTasks: 3,
+  },
+  {
+    id: '2',
+    name: '产品宣传图',
+    type: 'image',
+    assets: Array.from({ length: 8 }, (_, i) => ({
+      id: String(i + 1),
+      name: `product${i + 1}.png`,
+      url: `/assets/product${i + 1}.png`,
+      createdAt: randomDate(30),
+    })),
+    createdAt: '2026-01-05',
+    updatedAt: '2026-01-16',
+    usedByTasks: 1,
+  },
+  {
+    id: '3',
+    name: '通用文案库',
+    type: 'text',
+    assets: Array.from({ length: 50 }, (_, i) => ({
+      id: String(i + 1),
+      name: `文案${i + 1}`,
+      url: '',
+      createdAt: randomDate(30),
+    })),
+    createdAt: '2025-12-20',
+    updatedAt: '2026-01-14',
+    usedByTasks: 2,
+  },
+  {
+    id: '4',
+    name: '节日促销素材',
+    type: 'image',
+    assets: Array.from({ length: 20 }, (_, i) => ({
+      id: String(i + 1),
+      name: `promo${i + 1}.jpg`,
+      url: `/assets/promo${i + 1}.jpg`,
+      createdAt: randomDate(30),
+    })),
+    createdAt: '2025-12-15',
+    updatedAt: '2026-01-07',
+    usedByTasks: 0,
+  },
+]
+
+// Task scenario display names
+export const taskScenarioNames: Record<TaskScenario, string> = {
+  google_search_nurturing: 'Google 搜索养号',
+  facebook_nurturing: 'Facebook 养号',
+  facebook_marketing: 'Facebook 营销',
+  instagram_nurturing: 'Instagram 浏览养号',
+  google_search_collection: 'Google 搜索采集',
+  telegram_broadcast: 'Telegram 群发',
+  discord_broadcast: 'Discord 群发',
+  email_broadcast: '邮件群发',
+}
+
+// Intensity presets for Google Nurturing
+export const googleNurturingPresets: Record<Exclude<NurturingIntensity, 'custom'>, GoogleNurturingParams> = {
+  light: {
+    searchCount: { min: 2, max: 3 },
+    searchInterval: { min: 45, max: 90 },
+    pageStayTime: { min: 10, max: 30 },
+    scrollProbability: 60,
+    clickResultProbability: 40,
+    newTabProbability: 20,
+  },
+  medium: {
+    searchCount: { min: 3, max: 5 },
+    searchInterval: { min: 30, max: 60 },
+    pageStayTime: { min: 15, max: 45 },
+    scrollProbability: 80,
+    clickResultProbability: 60,
+    newTabProbability: 30,
+  },
+  heavy: {
+    searchCount: { min: 5, max: 8 },
+    searchInterval: { min: 20, max: 45 },
+    pageStayTime: { min: 20, max: 60 },
+    scrollProbability: 90,
+    clickResultProbability: 80,
+    newTabProbability: 50,
+  },
+}
+
+// Intensity presets for Facebook Nurturing
+export const fbNurturingPresets: Record<Exclude<NurturingIntensity, 'custom'>, FBNurturingConfig['actions']> = {
+  light: {
+    readNotification: true,
+    surfNewsFeed: { enabled: true, duration: { min: 30, max: 60 } },
+    surfStory: { enabled: true, count: { min: 1, max: 1 } },
+    likePost: { enabled: true, count: { min: 1, max: 1 } },
+    commentPost: { enabled: true, count: { min: 0, max: 1 } },
+    watchVideo: { enabled: true, count: { min: 1, max: 1 } },
+    addFriend: { enabled: true, count: { min: 1, max: 1 } },
+    acceptFriendRequest: true,
+    likeFriendPost: { enabled: true, count: { min: 1, max: 1 } },
+    replyDM: true,
+  },
+  medium: {
+    readNotification: true,
+    surfNewsFeed: { enabled: true, duration: { min: 30, max: 180 } },
+    surfStory: { enabled: true, count: { min: 1, max: 3 } },
+    likePost: { enabled: true, count: { min: 1, max: 3 } },
+    commentPost: { enabled: true, count: { min: 1, max: 3 } },
+    watchVideo: { enabled: true, count: { min: 1, max: 3 } },
+    addFriend: { enabled: true, count: { min: 1, max: 3 } },
+    acceptFriendRequest: true,
+    likeFriendPost: { enabled: true, count: { min: 1, max: 3 } },
+    replyDM: true,
+  },
+  heavy: {
+    readNotification: true,
+    surfNewsFeed: { enabled: true, duration: { min: 60, max: 300 } },
+    surfStory: { enabled: true, count: { min: 2, max: 5 } },
+    likePost: { enabled: true, count: { min: 2, max: 5 } },
+    commentPost: { enabled: true, count: { min: 2, max: 4 } },
+    watchVideo: { enabled: true, count: { min: 2, max: 5 } },
+    addFriend: { enabled: true, count: { min: 2, max: 4 } },
+    acceptFriendRequest: true,
+    likeFriendPost: { enabled: true, count: { min: 2, max: 5 } },
+    replyDM: true,
+  },
+}
+
