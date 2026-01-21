@@ -1,5 +1,6 @@
 "use client"
 
+import { use } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -44,8 +45,8 @@ const mockSubtasks = Array.from({ length: 20 }, (_, i) => ({
   error: i === 17 ? "验证码" : undefined,
 }))
 
-export default function TaskDetailPage({ params }: { params: { id: string } }) {
-  const { id } = params
+export default function TaskDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
   const task = mockTasks.find((t) => t.id === id) || mockTasks[0]
 
   const getStatusIcon = (status: string) => {

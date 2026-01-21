@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { use, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -49,8 +49,8 @@ const strategyNames = {
   custom: "自定义规则",
 }
 
-export default function PoolDetailPage({ params }: { params: { id: string } }) {
-  const { id } = params
+export default function PoolDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
   const pool = mockPools.find((p) => p.id === id) || mockPools[0]
   const [selectedAccounts, setSelectedAccounts] = useState<string[]>([])
   const [isAddAccountDialogOpen, setIsAddAccountDialogOpen] = useState(false)

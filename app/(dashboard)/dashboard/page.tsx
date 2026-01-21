@@ -21,7 +21,17 @@ import {
   CheckCircle,
   AlertCircle,
   ArrowRight,
+  Zap,
+  Plus,
+  User,
+  Database,
 } from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { mockYesterdayOverview, mockPendingIssues } from "@/lib/mock/data"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -159,16 +169,47 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold">昨日业务概览</h1>
           <p className="text-muted-foreground">查看昨天的业务执行情况</p>
         </div>
-        <Select defaultValue="yesterday">
-          <SelectTrigger className="w-32">
-            <SelectValue placeholder="时间范围" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="yesterday">昨天</SelectItem>
-            <SelectItem value="week">过去7天</SelectItem>
-            <SelectItem value="custom">自定义</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
+                <Zap className="mr-2 h-4 w-4" />
+                快捷操作
+                <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href="/tasks/create">
+                  <Plus className="mr-2 h-4 w-4" />
+                  创建任务
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/accounts">
+                  <User className="mr-2 h-4 w-4" />
+                  添加账号
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/pools">
+                  <Database className="mr-2 h-4 w-4" />
+                  新建号池
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Select defaultValue="yesterday">
+            <SelectTrigger className="w-32">
+              <SelectValue placeholder="时间范围" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="yesterday">昨天</SelectItem>
+              <SelectItem value="week">过去7天</SelectItem>
+              <SelectItem value="custom">自定义</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {/* Business Cards */}

@@ -343,8 +343,11 @@ export default function AccountsPage() {
               <SheetHeader>
                 <SheetTitle>{selectedAccount.name}</SheetTitle>
                 <SheetDescription>
-                  {platformNames[selectedAccount.platform]} · {getStatusBadge(selectedAccount.status)}
+                  {platformNames[selectedAccount.platform]}
                 </SheetDescription>
+                <div className="pt-2">
+                  {getStatusBadge(selectedAccount.status)}
+                </div>
               </SheetHeader>
               <div className="mt-6 space-y-6">
                 {/* Basic Info */}
