@@ -13,6 +13,7 @@ import {
   FolderOpen,
   Settings,
   ShoppingCart,
+  Image,
 } from "lucide-react"
 
 const navigationGroups = [
@@ -30,6 +31,7 @@ const navigationGroups = [
       { name: "任务中心", href: "/tasks", icon: ListTodo },
       { name: "结果查看", href: "/results", icon: FileText },
       { name: "数据统计", href: "/stats", icon: BarChart3 },
+      { name: "素材库", href: "/asset-libraries", icon: Image },
     ],
   },
 ]
