@@ -152,3 +152,133 @@ export interface Webhook {
   enabled: boolean
   createdAt: string
 }
+
+// Task Scenario types
+export type TaskScenario =
+  | 'google_search_nurturing'
+  | 'facebook_nurturing'
+  | 'facebook_marketing'
+  | 'instagram_nurturing'
+  | 'google_search_collection'
+  | 'telegram_broadcast'
+  | 'discord_broadcast'
+  | 'email_broadcast'
+
+// Execution Order
+export type ExecutionOrder = 'sequential' | 'random'
+
+// Error Handling
+export type ErrorHandlingStrategy = 'skip' | 'pause' | 'retry'
+
+export interface TaskErrorHandling {
+  onCaptcha: 'skip' | 'pause'
+  onFailure: ErrorHandlingStrategy
+  retryCount?: number
+}
+
+// Schedule Configuration
+export type ScheduleFrequency = 'daily' | 'weekly' | 'custom'
+
+export interface TaskSchedule {
+  frequency: ScheduleFrequency
+  weekdays?: number[] // 0-6, 0=Sunday
+  customInterval?: number // days
+  timeWindow: {
+    start: string // HH:mm
+    end: string // HH:mm
+  }
+  accountInterval: {
+    min: number // minutes
+    max: number // minutes
+  }
+}
+
+// Account Source
+export interface TaskAccountSource {
+  type: 'pool' | 'specific'
+  poolId?: string
+  accountIds?: string[]
+  onlineOnly: boolean
+}
+
+// Google Nurturing Config
+export type NurturingIntensity = 'light' | 'medium' | 'heavy' | 'custom'
+
+export interface GoogleNurturingParams {
+  searchCount: { min: number; max: number }
+  searchInterval: { min: number; max: number }
+  pageStayTime: { min: number; max: number }
+  scrollProbability: number
+  clickResultProbability: number
+  newTabProbability: number
+}
+
+export interface GoogleNurturingConfig {
+  keywords: string[]
+  intensity: NurturingIntensity
+  params: GoogleNurturingParams
+}
+
+// Facebook Nurturing Config
+export interface FBActionConfig {
+  enabled: boolean
+  count?: { min: number; max: number }
+  duration?: { min: number; max: number }
+}
+
+export interface FBNurturingConfig {
+  intensity: NurturingIntensity
+  actions: {
+    readNotification: boolean
+    surfNewsFeed: FBActionConfig
+    surfStory: FBActionConfig
+    likePost: FBActionConfig
+    commentPost: FBActionConfig
+    watchVideo: FBActionConfig
+    addFriend: FBActionConfig
+    acceptFriendRequest: boolean
+    likeFriendPost: FBActionConfig
+    replyDM: boolean
+  }
+  dailyWebCrawling?: { enabled: boolean; duration: { min: number; max: number } }
+}
+
+// Facebook Marketing Config
+export interface FBMarketingConfig extends FBNurturingConfig {
+  viralPost: {
+    enabled: boolean
+    count: { min: number; max: number }
+    publicGroups: string[]
+    assetLibraryId: string
+  }
+}
+
+// Extended Task type
+export interface ExtendedTask extends Task {
+  scenario: TaskScenario
+  accountSource: TaskAccountSource
+  executionOrder: ExecutionOrder
+  errorHandling: TaskErrorHandling
+  schedule: TaskSchedule
+  behaviorConfig: GoogleNurturingConfig | FBNurturingConfig | FBMarketingConfig
+}
+
+// Asset Library types
+export type AssetType = 'image' | 'video' | 'text'
+
+export interface Asset {
+  id: string
+  name: string
+  url: string
+  createdAt: string
+}
+
+export interface AssetLibrary {
+  id: string
+  name: string
+  type: AssetType
+  assets: Asset[]
+  createdAt: string
+  updatedAt: string
+  usedByTasks: number
+}
