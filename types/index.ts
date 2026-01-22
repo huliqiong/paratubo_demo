@@ -271,6 +271,16 @@ export interface Asset {
   name: string
   url: string
   createdAt: string
+  // Extended fields (optional for backward compatibility)
+  thumbnail?: string      // Thumbnail URL
+  description?: string    // Asset description
+  tags?: string[]        // Tags
+  fileSize?: number      // File size in bytes
+  dimensions?: {         // Image/video dimensions
+    width: number
+    height: number
+  }
+  duration?: number      // Video duration in seconds
 }
 
 export interface AssetLibrary {
@@ -281,4 +291,7 @@ export interface AssetLibrary {
   createdAt: string
   updatedAt: string
   usedByTasks: number
+  // Extended fields
+  description?: string   // Library description
+  groups?: string[]      // Group list
 }

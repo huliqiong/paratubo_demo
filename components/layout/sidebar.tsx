@@ -10,7 +10,6 @@ import {
   ListTodo,
   FileText,
   BarChart3,
-  FolderOpen,
   Settings,
   ShoppingCart,
   Image,
@@ -38,7 +37,6 @@ const navigationGroups = [
 
 const standaloneItems = [
   { name: "仪表盘", href: "/dashboard", icon: LayoutDashboard },
-  { name: "内容库", href: "/content", icon: FolderOpen },
   { name: "设置", href: "/settings", icon: Settings },
 ]
 
